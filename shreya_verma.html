@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Shreya 💜</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@100;300;400&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#0a0612;min-height:100vh;overflow-x:hidden;font-family:'Josefin Sans',sans-serif;color:#f0e6ff}
+
+  /* Stars */
+  .stars-bg{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+  .star{position:absolute;border-radius:50%;background:white;animation:twinkle var(--d) ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:var(--lo);transform:scale(1)}50%{opacity:1;transform:scale(1.4)}}
+
+  /* Shooting star */
+  .shoot{position:fixed;width:150px;height:1.5px;background:linear-gradient(90deg,transparent,#fff,#d4a0ff);border-radius:2px;animation:shoot 4s linear infinite;opacity:0;z-index:1}
+  @keyframes shoot{0%{left:-200px;top:15%;opacity:0;transform:rotate(-25deg)}10%{opacity:1}60%{opacity:0;left:110%;top:30%}100%{opacity:0;left:110%;top:30%}}
+  .shoot:nth-child(2){animation-delay:2.5s;top:55%}
+
+  /* Hero */
+  .hero{position:relative;z-index:10;text-align:center;padding:80px 24px 40px;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+
+  .crown{font-size:48px;animation:float 3s ease-in-out infinite;margin-bottom:8px;filter:drop-shadow(0 0 16px #c084fc)}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+  .name{font-family:'Cormorant Garamond',serif;font-size:clamp(64px,16vw,120px);font-weight:300;letter-spacing:8px;line-height:1;color:transparent;background:linear-gradient(135deg,#f0e6ff 0%,#c084fc 40%,#e879f9 70%,#f0e6ff 100%);-webkit-background-clip:text;background-clip:text;animation:shimmer 4s ease-in-out infinite alternate;filter:drop-shadow(0 0 30px rgba(192,132,252,0.4));background-size:200% 200%}
+  @keyframes shimmer{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+
+  .subtitle{font-size:11px;letter-spacing:6px;text-transform:uppercase;color:#a78bfa;margin-top:12px;opacity:0;animation:fadeUp 1s 0.8s forwards}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+  .tagline{font-family:'Cormorant Garamond',serif;font-size:clamp(16px,3.5vw,22px);font-style:italic;font-weight:300;color:#d8b4fe;margin-top:28px;opacity:0;animation:fadeUp 1s 1.4s forwards;max-width:520px;line-height:1.7}
+
+  /* Scroll hint */
+  .scroll-hint{margin-top:56px;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeUp 1s 2s forwards}
+  .scroll-hint span{font-size:10px;letter-spacing:4px;color:#7c3aed}
+  .arrow-down{width:20px;height:20px;border-right:1.5px solid #7c3aed;border-bottom:1.5px solid #7c3aed;transform:rotate(45deg);animation:bounce 1.5s ease-in-out infinite}
+  @keyframes bounce{0%,100%{transform:rotate(45deg) translateY(0)}50%{transform:rotate(45deg) translateY(6px)}}
+
+  /* Section */
+  .section{position:relative;z-index:10;padding:60px 20px}
+  .section-label{text-align:center;font-size:10px;letter-spacing:5px;text-transform:uppercase;color:#7c3aed;margin-bottom:48px}
+
+  /* Quotes grid */
+  .quotes{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+
+  .qcard{background:rgba(139,92,246,0.06);border:0.5px solid rgba(167,139,250,0.2);border-radius:16px;padding:28px 24px;transition:transform 0.4s ease,border-color 0.4s ease,background 0.4s ease;cursor:default;opacity:0;transform:translateY(30px);animation:cardIn 0.7s ease forwards}
+  .qcard:hover{transform:translateY(-6px);border-color:rgba(192,132,252,0.5);background:rgba(139,92,246,0.12)}
+  @keyframes cardIn{to{opacity:1;transform:translateY(0)}}
+  .qcard:nth-child(1){animation-delay:0.1s}
+  .qcard:nth-child(2){animation-delay:0.25s}
+  .qcard:nth-child(3){animation-delay:0.4s}
+  .qcard:nth-child(4){animation-delay:0.55s}
+  .qcard:nth-child(5){animation-delay:0.7s}
+  .qcard:nth-child(6){animation-delay:0.85s}
+
+  .qmark{font-family:'Cormorant Garamond',serif;font-size:56px;font-weight:300;color:rgba(192,132,252,0.3);line-height:0.7;margin-bottom:12px}
+  .qtext{font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;font-weight:300;color:#e9d5ff;line-height:1.8;margin-bottom:16px}
+  .qauthor{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#7c3aed}
+
+  /* Divider */
+  .divider{text-align:center;padding:20px 0;position:relative;z-index:10}
+  .divider svg{width:200px;opacity:0.3}
+
+  /* Message section */
+  .msg-wrap{max-width:680px;margin:0 auto;text-align:center;position:relative;z-index:10;padding:60px 20px}
+  .msg-inner{background:rgba(139,92,246,0.08);border:0.5px solid rgba(167,139,250,0.25);border-radius:24px;padding:48px 40px;position:relative;overflow:hidden}
+  .msg-inner::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(192,132,252,0.12) 0%,transparent 70%);border-radius:50%}
+  .msg-inner::after{content:'';position:absolute;bottom:-40px;left:-40px;width:160px;height:160px;background:radial-gradient(circle,rgba(233,121,249,0.08) 0%,transparent 70%);border-radius:50%}
+
+  .msg-title{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,6vw,42px);font-weight:300;color:#e9d5ff;margin-bottom:24px;line-height:1.3}
+  .msg-title em{font-style:italic;color:#c084fc}
+  .msg-body{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:300;font-style:italic;color:#c4b5fd;line-height:2;margin-bottom:32px}
+
+  /* Mantras */
+  .mantras{max-width:780px;margin:0 auto;position:relative;z-index:10;padding:0 20px 40px}
+  .mantra-list{display:flex;flex-direction:column;gap:0}
+  .mantra{display:flex;align-items:flex-start;gap:16px;padding:20px 0;border-bottom:0.5px solid rgba(167,139,250,0.1);opacity:0;animation:cardIn 0.6s ease forwards}
+  .mantra:last-child{border-bottom:none}
+  .mantra:nth-child(1){animation-delay:0.1s}
+  .mantra:nth-child(2){animation-delay:0.2s}
+  .mantra:nth-child(3){animation-delay:0.3s}
+  .mantra:nth-child(4){animation-delay:0.4s}
+  .mantra:nth-child(5){animation-delay:0.5s}
+  .mantra:nth-child(6){animation-delay:0.6s}
+  .mantra-dot{width:6px;height:6px;border-radius:50%;background:#c084fc;margin-top:10px;flex-shrink:0;box-shadow:0 0 8px rgba(192,132,252,0.6)}
+  .mantra-text{font-family:'Cormorant Garamond',serif;font-size:clamp(17px,2.5vw,21px);font-style:italic;font-weight:300;color:#d8b4fe;line-height:1.65}
+
+  /* Footer */
+  .footer{text-align:center;padding:40px 20px 60px;position:relative;z-index:10}
+  .footer-heart{font-size:32px;animation:heartbeat 1.2s ease-in-out infinite}
+  @keyframes heartbeat{0%,100%{transform:scale(1)}14%{transform:scale(1.3)}28%{transform:scale(1)}42%{transform:scale(1.2)}70%{transform:scale(1)}}
+  .footer-text{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#7c3aed;margin-top:12px}
+
+  /* Orbit deco */
+  .orbit{position:fixed;top:50%;left:50%;pointer-events:none;z-index:0}
+  .orbit-ring{position:absolute;border-radius:50%;border:0.5px solid rgba(167,139,250,0.08);animation:spin var(--s) linear infinite}
+  @keyframes spin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+
+  /* Petal */
+  .petal{position:fixed;pointer-events:none;z-index:2;font-size:14px;animation:fall var(--d) linear var(--del) infinite;opacity:0}
+  @keyframes fall{0%{opacity:0;transform:translateY(-20px) rotate(0deg)}10%{opacity:0.7}90%{opacity:0.3}100%{opacity:0;transform:translateY(100vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<!-- Orbits -->
+<div class="orbit">
+  <div class="orbit-ring" style="width:500px;height:500px;--s:30s"></div>
+  <div class="orbit-ring" style="width:800px;height:800px;--s:50s;animation-direction:reverse"></div>
+  <div class="orbit-ring" style="width:1200px;height:1200px;--s:80s"></div>
+</div>
+
+<!-- Stars background -->
+<div class="stars-bg" id="stars"></div>
+<div class="shoot"></div>
+<div class="shoot"></div>
+
+<!-- Petals -->
+<div id="petals"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="crown">✦</div>
+  <div class="name">SHREYA</div>
+  <div class="subtitle">the rarest kind of soul</div>
+  <div class="tagline">Some people arrive in your life like a constellation —<br>not made in a day, but meant to light the darkness forever.</div>
+  <div class="scroll-hint">
+    <span>scroll to explore</span>
+    <div class="arrow-down"></div>
+  </div>
+</div>
+
+<!-- DIVIDER -->
+<div class="divider">
+  <svg viewBox="0 0 200 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="10" x2="80" y2="10" stroke="#a78bfa" stroke-width="0.5"/>
+    <circle cx="100" cy="10" r="4" fill="#a78bfa"/>
+    <line x1="120" y1="10" x2="200" y2="10" stroke="#a78bfa" stroke-width="0.5"/>
+  </svg>
+</div>
+
+<!-- QUOTES SECTION -->
+<div class="section">
+  <div class="section-label">words that feel like you</div>
+  <div class="quotes">
+
+    <div class="qcard">
+      <div class="qmark">"</div>
+      <div class="qtext">You are braver than you believe, stronger than you seem, and smarter than you think.</div>
+      <div class="qauthor">A.A. Milne — Winnie-the-Pooh</div>
+    </div>
+
+    <div class="qcard">
+      <div class="qmark">"</div>
+      <div class="qtext">She is too fond of books, and it has turned her brain.</div>
+      <div class="qauthor">Louisa May Alcott — Work</div>
+    </div>
+
+    <div class="qcard">
+      <div class="qmark">"</div>
+      <div class="qtext">I am not afraid of storms, for I am learning how to sail my ship.</div>
+      <div class="qauthor">Louisa May Alcott — Little Women</div>
+    </div>
+
+    <div class="qcard">
+      <div class="qmark">"</div>
+      <div class="qtext">It does not do to dwell on dreams and forget to live.</div>
+      <div class="qauthor">J.K. Rowling — Harry Potter and the Sorcerer's Stone</div>
+    </div>
+
+    <div class="qcard">
+      <div class="qmark">"</div>
+      <div class="qtext">She was a girl who knew how to be happy even when she was sad. And that's important.</div>
+      <div class="qauthor">Marilyn Monroe</div>
+    </div>
+
+    <div class="qcard">
+      <div class="qmark">"</div>
+      <div class="qtext">In a world full of temporary things, you are a perpetual feeling.</div>
+      <div class="qauthor">Sanober Khan — A Thousand Flamingos</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MESSAGE SECTION -->
+<div class="msg-wrap">
+  <div class="msg-inner">
+    <div class="msg-title">To my dearest <em>Shreya</em></div>
+    <div class="msg-body">
+      In every life, if you are lucky, you find someone who becomes home.<br>
+      Someone who laughs at the same things, cries at the right movies,<br>
+      and stays through every season — loud or silent, bright or dark.<br><br>
+      You are that someone for me.<br>
+      You are the kind of person poetry is written for.
+    </div>
+  </div>
+</div>
+
+<!-- MANTRAS SECTION -->
+<div class="section" style="padding-top:20px">
+  <div class="section-label">things to remember always</div>
+  <div class="mantras">
+    <div class="mantra-list">
+      <div class="mantra"><div class="mantra-dot"></div><div class="mantra-text">You were not made to be everything to everyone — you were made to be wholly, beautifully yourself.</div></div>
+      <div class="mantra"><div class="mantra-dot"></div><div class="mantra-text">The light inside you is not borrowed. It is yours — it always has been.</div></div>
+      <div class="mantra"><div class="mantra-dot"></div><div class="mantra-text">Rest is not giving up. Stillness is not weakness. Breathe, and begin again.</div></div>
+      <div class="mantra"><div class="mantra-dot"></div><div class="mantra-text">Your softness is not a flaw — it is the rarest form of courage in a world that forgot how to feel.</div></div>
+      <div class="mantra"><div class="mantra-dot"></div><div class="mantra-text">Every version of you that got you here deserved love too — even the ones you are ashamed of.</div></div>
+      <div class="mantra"><div class="mantra-dot"></div><div class="mantra-text">You are someone's favourite chapter. Never forget that.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-heart">💜</div>
+  <div class="footer-text">made with love, for Shreya — always</div>
+</div>
+
+<script>
+  // Stars
+  const sb = document.getElementById('stars');
+  for(let i=0;i<120;i++){
+    const s=document.createElement('div');
+    s.className='star';
+    const size=Math.random()*2.5+0.5;
+    s.style.cssText=`width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${Math.random()*3+2}s;--lo:${Math.random()*0.4+0.1};animation-delay:${Math.random()*5}s`;
+    sb.appendChild(s);
+  }
+
+  // Petals
+  const pb = document.getElementById('petals');
+  const petalEmojis = ['✦','·','✧','⋆','°'];
+  for(let i=0;i<18;i++){
+    const p=document.createElement('div');
+    p.className='petal';
+    p.textContent=petalEmojis[Math.floor(Math.random()*petalEmojis.length)];
+    p.style.cssText=`left:${Math.random()*100}%;color:rgba(192,132,252,${Math.random()*0.4+0.1});--d:${Math.random()*8+6}s;--del:${Math.random()*8}s;font-size:${Math.random()*10+8}px`;
+    pb.appendChild(p);
+  }
+</script>
+</body>
+</html>
